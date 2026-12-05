@@ -6,7 +6,7 @@
 -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/logo"
-    android:insetLeft="22%"
-    android:insetTop="25%"
-    android:insetRight="22%"
-    android:insetBottom="25%" />
+    android:insetLeft="29%"
+    android:insetTop="32%"
+    android:insetRight="29%"
+    android:insetBottom="32%" />
