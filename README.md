@@ -8,6 +8,16 @@
 
 Deep-work focus timer and habit insights Android app built with **Jetpack Compose**, **Navigation 3**, **DataStore + Google Tink**, **Room**, **Foreground Services**, and **WorkManager**.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/assets/screenshot_focus.jpg" alt="Focus Timer" width="160" />
+  <img src="docs/assets/screenshot_break.jpg" alt="Break Mode" width="160" />
+  <img src="docs/assets/screenshot_insights.jpg" alt="Insights Heatmap" width="160" />
+  <img src="docs/assets/screenshot_sessions.jpg" alt="Recent Sessions" width="160" />
+  <img src="docs/assets/screenshot_categories.jpg" alt="Custom Categories" width="160" />
+</p>
+
 ## Highlights
 
 - **Jetpack Compose & Custom Canvas:** Phase-adaptive breathing countdown dial, calendar-aligned 12-week focus heatmap (weekday & month labels), and tappable 7-day bar chart with a daily goal line across obsidian dark & ceramic light Material 3 themes.
