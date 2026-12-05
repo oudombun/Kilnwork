@@ -9,6 +9,6 @@
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
 -keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
--keep,includedescriptorclasses class com.oudombun.focusflow.**$$serializer { *; }
--keepclassmembers class com.oudombun.focusflow.** { *** Companion; }
--keepclasseswithmembers class com.oudombun.focusflow.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep,includedescriptorclasses class com.oudombun.kilnwork.**$$serializer { *; }
+-keepclassmembers class com.oudombun.kilnwork.** { *** Companion; }
+-keepclasseswithmembers class com.oudombun.kilnwork.** { kotlinx.serialization.KSerializer serializer(...); }

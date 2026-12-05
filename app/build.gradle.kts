@@ -17,11 +17,11 @@ plugins {
 }
 
 android {
-    namespace = "com.oudombun.focusflow"
+    namespace = "com.oudombun.kilnwork"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.oudombun.focusflow"
+        applicationId = "com.oudombun.kilnwork"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

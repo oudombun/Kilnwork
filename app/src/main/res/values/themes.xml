@@ -5,5 +5,5 @@
   SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <style name="Theme.FocusFlow" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Kilnwork" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

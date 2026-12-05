@@ -26,5 +26,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FocusFlow"
+rootProject.name = "Kilnwork"
 include(":app")
