@@ -10,9 +10,20 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.oudombun.kilnwork.core.model.FocusCategory
 import com.oudombun.kilnwork.core.model.FocusPhase
 import com.oudombun.kilnwork.core.model.FocusSession
-import com.oudombun.kilnwork.core.model.FocusTag
+
+@Entity(tableName = "focus_categories")
+data class FocusCategoryEntity(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0L,
+    val name: String,
+    @ColumnInfo(name = "color_hex")
+    val colorHex: Long,
+    @ColumnInfo(name = "sort_order")
+    val sortOrder: Int,
+)
 
 @Entity(
     tableName = "focus_sessions",
@@ -24,7 +35,10 @@ import com.oudombun.kilnwork.core.model.FocusTag
 data class FocusSessionEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0L,
-    val tag: FocusTag,
+    @ColumnInfo(name = "category_name")
+    val categoryName: String,
+    @ColumnInfo(name = "category_color_hex")
+    val categoryColorHex: Long,
     val phase: FocusPhase,
     @ColumnInfo(name = "duration_minutes")
     val durationMinutes: Int,
@@ -43,9 +57,24 @@ data class DailyFocusSummaryTuple(
     val sessionCount: Int,
 )
 
+fun FocusCategoryEntity.asExternalModel(): FocusCategory = FocusCategory(
+    id = id,
+    name = name,
+    colorHex = colorHex,
+    sortOrder = sortOrder,
+)
+
+fun FocusCategory.asEntity(): FocusCategoryEntity = FocusCategoryEntity(
+    id = id,
+    name = name,
+    colorHex = colorHex,
+    sortOrder = sortOrder,
+)
+
 fun FocusSessionEntity.asExternalModel(): FocusSession = FocusSession(
     id = id,
-    tag = tag,
+    categoryName = categoryName,
+    categoryColorHex = categoryColorHex,
     phase = phase,
     durationMinutes = durationMinutes,
     completedAtEpochMs = completedAtEpochMs,
@@ -54,7 +83,8 @@ fun FocusSessionEntity.asExternalModel(): FocusSession = FocusSession(
 
 fun FocusSession.asEntity(): FocusSessionEntity = FocusSessionEntity(
     id = id,
-    tag = tag,
+    categoryName = categoryName,
+    categoryColorHex = categoryColorHex,
     phase = phase,
     durationMinutes = durationMinutes,
     completedAtEpochMs = completedAtEpochMs,

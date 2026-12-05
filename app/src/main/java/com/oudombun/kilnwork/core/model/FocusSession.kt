@@ -11,7 +11,8 @@ import androidx.compose.runtime.Immutable
 @Immutable
 data class FocusSession(
     val id: Long = 0L,
-    val tag: FocusTag,
+    val categoryName: String,
+    val categoryColorHex: Long,
     val phase: FocusPhase,
     val durationMinutes: Int,
     val completedAtEpochMs: Long,

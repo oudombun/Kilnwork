@@ -30,7 +30,7 @@ data class ActiveTimerSnapshot(
     val isRunning: Boolean = false,
     val isPaused: Boolean = false,
     val phase: FocusPhase = FocusPhase.FOCUS,
-    val tag: FocusTag = FocusTag.DEEP_WORK,
+    val category: FocusCategory = FocusCategory.Default,
     val totalDurationMs: Long = 25 * 60_000L,
     val targetEndRealtimeMs: Long = 0L,
     val targetEndEpochMs: Long = 0L,

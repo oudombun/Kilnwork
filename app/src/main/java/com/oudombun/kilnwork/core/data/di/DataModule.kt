@@ -6,7 +6,9 @@
 
 package com.oudombun.kilnwork.core.data.di
 
+import com.oudombun.kilnwork.core.data.repository.FocusCategoryRepository
 import com.oudombun.kilnwork.core.data.repository.FocusSessionRepository
+import com.oudombun.kilnwork.core.data.repository.OfflineFirstFocusCategoryRepository
 import com.oudombun.kilnwork.core.data.repository.OfflineFirstFocusSessionRepository
 import com.oudombun.kilnwork.core.data.repository.OfflineFirstUserSettingsRepository
 import com.oudombun.kilnwork.core.data.repository.UserSettingsRepository
@@ -31,4 +33,10 @@ abstract class DataModule {
     abstract fun bindsFocusSessionRepository(
         impl: OfflineFirstFocusSessionRepository,
     ): FocusSessionRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindsFocusCategoryRepository(
+        impl: OfflineFirstFocusCategoryRepository,
+    ): FocusCategoryRepository
 }
