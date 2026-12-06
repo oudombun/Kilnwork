@@ -4,7 +4,7 @@
 
 # Kilnwork
 
-[![Android CI](https://github.com/oudombun/Kilnwork/actions/workflows/ci.yml/badge.svg)](https://github.com/oudombun/Kilnwork/actions/workflows/ci.yml)
+[![Android Release](https://github.com/oudombun/Kilnwork/actions/workflows/release.yml/badge.svg)](https://github.com/oudombun/Kilnwork/actions/workflows/release.yml)
 
 Deep-work focus timer and habit insights Android app built with **Jetpack Compose**, **Navigation 3**, **DataStore + Google Tink**, **Room**, **Foreground Services**, and **WorkManager**.
 
