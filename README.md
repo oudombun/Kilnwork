@@ -49,7 +49,3 @@ com.oudombun.kilnwork/
     ├── insights/
     └── settings/
 ```
-
-## License
-
-Copyright 2026 Bun Monyoudom — licensed under the [Apache License 2.0](LICENSE).
