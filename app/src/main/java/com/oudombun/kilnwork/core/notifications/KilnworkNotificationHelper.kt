@@ -56,9 +56,12 @@ class KilnworkNotificationHelper @Inject constructor(
         val reminderChannel = NotificationChannel(
             CHANNEL_DAILY_REMINDER,
             "Daily Focus Reminder",
-            NotificationManager.IMPORTANCE_DEFAULT,
-        )
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            enableVibration(true)
+        }
 
+        notificationManager.deleteNotificationChannel(LEGACY_CHANNEL_DAILY_REMINDER)
         notificationManager.createNotificationChannels(
             listOf(ongoingChannel, alertsChannel, reminderChannel),
         )
@@ -143,6 +146,7 @@ class KilnworkNotificationHelper @Inject constructor(
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(createLaunchActivityIntent())
             .build()
@@ -200,7 +204,8 @@ class KilnworkNotificationHelper @Inject constructor(
     companion object {
         const val CHANNEL_TIMER_ONGOING = "kilnwork_timer_ongoing"
         const val CHANNEL_TIMER_ALERTS = "kilnwork_timer_alerts"
-        const val CHANNEL_DAILY_REMINDER = "kilnwork_daily_reminder"
+        const val CHANNEL_DAILY_REMINDER = "kilnwork_daily_reminder_v2"
+        private const val LEGACY_CHANNEL_DAILY_REMINDER = "kilnwork_daily_reminder"
 
         const val NOTIFICATION_ID_ONGOING = 1001
         const val NOTIFICATION_ID_COMPLETED = 1002

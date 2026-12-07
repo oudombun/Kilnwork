@@ -7,8 +7,8 @@
 package com.oudombun.kilnwork.worker
 
 import android.content.Context
-import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.Duration
@@ -23,15 +23,16 @@ class ReminderScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
     fun scheduleDailyReminder(hour: Int, minute: Int) {
-        val initialDelayMs = computeInitialDelayMillis(hour, minute)
-        val request = PeriodicWorkRequestBuilder<DailyGoalReminderWorker>(24, TimeUnit.HOURS)
-            .setInitialDelay(initialDelayMs, TimeUnit.MILLISECONDS)
-            .build()
+        enqueueAtDelay(
+            initialDelayMs = computeNextRunDelayMillis(hour, minute, forceTomorrow = false),
+            policy = ExistingWorkPolicy.REPLACE,
+        )
+    }
 
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
-            UNIQUE_WORK_NAME,
-            ExistingPeriodicWorkPolicy.UPDATE,
-            request,
+    fun scheduleNextDayReminder(hour: Int, minute: Int) {
+        enqueueAtDelay(
+            initialDelayMs = computeNextRunDelayMillis(hour, minute, forceTomorrow = true),
+            policy = ExistingWorkPolicy.APPEND_OR_REPLACE,
         )
     }
 
@@ -39,11 +40,32 @@ class ReminderScheduler @Inject constructor(
         WorkManager.getInstance(context).cancelUniqueWork(UNIQUE_WORK_NAME)
     }
 
-    private fun computeInitialDelayMillis(hour: Int, minute: Int): Long {
+    private fun enqueueAtDelay(initialDelayMs: Long, policy: ExistingWorkPolicy) {
+        val request = OneTimeWorkRequestBuilder<DailyGoalReminderWorker>()
+            .setInitialDelay(initialDelayMs, TimeUnit.MILLISECONDS)
+            .build()
+
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            UNIQUE_WORK_NAME,
+            policy,
+            request,
+        )
+    }
+
+    private fun computeNextRunDelayMillis(
+        hour: Int,
+        minute: Int,
+        forceTomorrow: Boolean,
+    ): Long {
         val now = LocalDateTime.now()
-        val targetToday = now.toLocalDate().atTime(LocalTime.of(hour.coerceIn(0, 23), minute.coerceIn(0, 59)))
-        val nextRun = if (targetToday.isAfter(now)) targetToday else targetToday.plusDays(1)
-        return Duration.between(now, nextRun).toMillis().coerceAtLeast(0L)
+        val targetTime = LocalTime.of(hour.coerceIn(0, 23), minute.coerceIn(0, 59))
+        val targetToday = now.toLocalDate().atTime(targetTime)
+        val nextRun = if (forceTomorrow || !targetToday.isAfter(now)) {
+            targetToday.plusDays(1)
+        } else {
+            targetToday
+        }
+        return Duration.between(now, nextRun).toMillis().coerceAtLeast(1_000L)
     }
 
     companion object {

@@ -24,6 +24,7 @@ class DailyGoalReminderWorker @AssistedInject constructor(
     private val userSettingsRepository: UserSettingsRepository,
     private val focusSessionRepository: FocusSessionRepository,
     private val notificationHelper: KilnworkNotificationHelper,
+    private val reminderScheduler: ReminderScheduler,
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
@@ -39,6 +40,11 @@ class DailyGoalReminderWorker @AssistedInject constructor(
                 dailyGoalMinutes = settings.dailyGoalMinutes,
             )
         }
+
+        reminderScheduler.scheduleNextDayReminder(
+            hour = settings.reminderHour,
+            minute = settings.reminderMinute,
+        )
         return Result.success()
     }
 }
