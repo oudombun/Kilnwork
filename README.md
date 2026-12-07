@@ -20,12 +20,12 @@ Offline focus timer and session tracker for Android.
 
 ## Features
 
-- UI built with Jetpack Compose
+- UI built with `Jetpack Compose`
 - Navigation with Jetpack Navigation 3
-- Encrypted local storage using Jetpack DataStore, `datastore-tink`, and Android Keystore
+- Encrypted local storage using `Jetpack DataStore`, `datastore-tink`, and Android Keystore
 - Offline persistence with Room DB
 - Background timer via `specialUse` Foreground Service with live countdown notification controls
-- Scheduled with WorkManager and `@HiltWorker`
+- Scheduled with `WorkManager` and `@HiltWorker`
 - Hilt DI
 
 ## Project Structure
