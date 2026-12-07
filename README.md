@@ -4,7 +4,7 @@
 
 # Kilnwork
 
-[![Android Release](https://github.com/oudombun/Kilnwork/actions/workflows/release.yml/badge.svg)](https://github.com/oudombun/Kilnwork/actions/workflows/release.yml)
+[![Android Release](https://github.com/oudombun/kilnwork-app/actions/workflows/release.yml/badge.svg)](https://github.com/oudombun/kilnwork-app/actions/workflows/release.yml)
 
 Offline focus timer and session tracker for Android.
 
